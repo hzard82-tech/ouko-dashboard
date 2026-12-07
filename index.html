@@ -136,7 +136,11 @@ table{width:100%;border-collapse:collapse;font-size:14px}
 th{font-size:13px;color:var(--muted);font-weight:500;text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
 td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 tbody tr:hover td{background:color-mix(in srgb,var(--accent) 6%,transparent)}
-td.task{min-width:200px}
+table.all{table-layout:fixed;min-width:1000px}
+th.c-date{width:96px}th.c-task{width:24%}th.c-desc{width:32%}th.c-who{width:15%}th.c-unit{width:9%}th.c-st{width:120px}th.c-pr{width:92px}
+td.task{font-weight:500}
+td.desc div{color:var(--muted);font-size:13.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+td.who{font-size:13.5px}
 .date{white-space:nowrap;font-variant-numeric:tabular-nums}
 .pill{--pc:var(--muted);display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;padding:4px 10px;border-radius:8px;white-space:nowrap;background:color-mix(in srgb,var(--pc) 13%,transparent);color:var(--pc)}
 .pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pc)}
@@ -169,8 +173,8 @@ summary{cursor:pointer}
   <h2>Все задачи <span class="count" id="open-count">—</span></h2>
   <p class="sub">Сначала просроченные и открытые по ближайшему сроку, затем выполненные — от новых к старым.</p>
   <div class="scroll">
-    <table>
-      <thead><tr><th>Начало</th><th>Срок</th><th>Задача</th><th>Исполнитель</th><th>СП, филиал</th><th>Статус</th><th>Приоритет</th></tr></thead>
+    <table class="all">
+      <thead><tr><th class="c-date">Начало</th><th class="c-date">Срок</th><th class="c-task">Задача</th><th class="c-desc">Описание</th><th class="c-who">Исполнитель</th><th class="c-unit">СП, филиал</th><th class="c-st">Статус</th><th class="c-pr">Приоритет</th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
   </div>
@@ -377,7 +381,7 @@ function renderPeople(rows) {
 
 function renderTable(rows) {
   const tb = $('#rows'); tb.replaceChildren();
-  const msg = (t, cls = 'msg') => { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 7; td.className = cls; td.textContent = t; tr.append(td); tb.append(tr); };
+  const msg = (t, cls = 'msg') => { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 8; td.className = cls; td.textContent = t; tr.append(td); tb.append(tr); };
   if (!state.loaded) return msg(state.error ? 'Нет данных из таблицы.' : 'Загрузка…', state.error ? 'err' : 'msg');
   const isDone = (t) => t.status === DONE;
   const open = rows.slice().sort((a, b) => (isDone(a) - isDone(b)) || (isDone(a) ? (b.start || b.due || '').localeCompare(a.start || a.due || '') : (b.overdue - a.overdue) || (a.due || '9999').localeCompare(b.due || '9999')));
@@ -388,7 +392,9 @@ function renderTable(rows) {
     const td = (text, cls) => { const c = document.createElement('td'); if (cls) c.className = cls; c.textContent = text; tr.append(c); return c; };
     td(fmtDate(r.start), 'date');
     const dc = td(fmtDate(r.due), 'date' + (r.overdue ? ' bad' : '')); if (r.overdue) dc.title = 'Просрочено';
-    td(r.task, 'task'); td(r.people || '—'); td(r.unit || '—');
+    td(r.task, 'task');
+    const dsc = td('', 'desc'); const dv = document.createElement('div'); dv.textContent = r.desc || r.progress || '—'; if (r.desc || r.progress) dv.title = [r.desc, r.progress && 'Ход работы: ' + r.progress].filter(Boolean).join('\n'); dsc.append(dv);
+    td(r.people || '—', 'who'); td(r.unit || '—');
     const s = td(''); const pill = Object.assign(document.createElement('span'), {className: 'pill ' + sCls(r), textContent: r.status}); s.append(pill);
     td(r.priority || '—');
     tb.append(tr);
