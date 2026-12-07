@@ -10,29 +10,29 @@
 /* Данные: опубликованная копия листа «Сервис». Настройки — в CONFIG внизу файла.
    Стиль: светлая канбан-доска — пастельные голубые, бирюзовые и лососевые карточки, яркий синий акцент, Inter. */
 :root{
-  --page:linear-gradient(135deg,#f6dcf3 0%,#e3dcff 45%,#c9d7ff 100%);
-  --bg:#f7f8fc;--panel:#fff;--fg:#2b2f45;--muted:#8a90a6;--line:#eef0f6;--chip:#f3f4f9;
-  --accent:#8b5cf6;--accent2:#b45cf0;--accent-ink:#fff;
-  --ok:#1fa98d;--bad:#e8456a;--work:#8b5cf6;--idle:#c3c8d8;--grid:#f0f1f7;
-  --c-done:#2ec4a6;--c-work:#8b5cf6;--c-bad:#f0506e;--c-idle:#c3c8d8;--c-blue:#4a8cff;
-  --f-done:#e6f8f4;--f-work:#f1ebff;--f-bad:#fdeaef;--f-bad2:#fdeaef;--f-idle:#f1f2f7;--ink-on-fill:#2b2f45;
-  --shadow:0 1px 2px rgba(80,70,140,.04),0 8px 24px -10px rgba(80,70,140,.16);--shadow-h:0 2px 6px rgba(80,70,140,.08),0 18px 36px -12px rgba(80,70,140,.28);
+  --page:linear-gradient(160deg,#dfe7ec 0%,#e9e4da 100%);
+  --bg:#fbfaf7;--panel:#fff;--fg:#14213d;--muted:#6b7488;--line:#e8e5de;--chip:#f2f0ea;
+  --accent:#0f766e;--accent2:#14b8a6;--accent-ink:#fff;
+  --ok:#0f8a6c;--bad:#d9472f;--work:#2563eb;--idle:#b8bfca;--grid:#efede7;
+  --c-done:#14a37f;--c-work:#2f6bed;--c-bad:#e2553f;--c-idle:#b8bfca;--c-blue:#f2a516;
+  --f-done:#e3f4ee;--f-work:#e6edfd;--f-bad:#fbe8e4;--f-bad2:#fbe8e4;--f-idle:#f2f0ea;--ink-on-fill:#14213d;
+  --shadow:0 1px 2px rgba(20,33,61,.04),0 8px 22px -12px rgba(20,33,61,.18);--shadow-h:0 2px 6px rgba(20,33,61,.07),0 18px 34px -14px rgba(20,33,61,.3);
   --edge:inset 0 1px 0 rgba(255,255,255,.6);--lift:#fff;--r:16px;color-scheme:light}
-html[data-theme=dark]{--page:linear-gradient(135deg,#2a1d47 0%,#1d1b3d 50%,#16223f 100%);
-  --bg:#17162b;--panel:#211f3a;--fg:#ecebff;--muted:#9c99c2;--line:#2e2b4d;--chip:#2a2848;
-  --accent:#9b6cff;--accent2:#c06cf5;--ok:#43d8b9;--bad:#ff6f8c;--work:#a07dff;--idle:#4a4870;--grid:#2a2846;
-  --c-done:#35cfae;--c-work:#9b6cff;--c-bad:#ff5f7e;--c-idle:#4a4870;--c-blue:#5f9bff;
-  --f-done:#173a3b;--f-work:#2d2558;--f-bad:#3f2236;--f-bad2:#3f2236;--f-idle:#2a2848;--ink-on-fill:#ecebff;
-  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 26px -10px rgba(0,0,0,.55);--shadow-h:0 2px 6px rgba(0,0,0,.4),0 18px 40px -12px rgba(0,0,0,.65);--edge:inset 0 1px 0 rgba(255,255,255,.04);--lift:#9b6cff;color-scheme:dark}
-@media (prefers-color-scheme:dark){html:not([data-theme=light]){--page:linear-gradient(135deg,#2a1d47 0%,#1d1b3d 50%,#16223f 100%);
-  --bg:#17162b;--panel:#211f3a;--fg:#ecebff;--muted:#9c99c2;--line:#2e2b4d;--chip:#2a2848;
-  --accent:#9b6cff;--accent2:#c06cf5;--ok:#43d8b9;--bad:#ff6f8c;--work:#a07dff;--idle:#4a4870;--grid:#2a2846;
-  --c-done:#35cfae;--c-work:#9b6cff;--c-bad:#ff5f7e;--c-idle:#4a4870;--c-blue:#5f9bff;
-  --f-done:#173a3b;--f-work:#2d2558;--f-bad:#3f2236;--f-bad2:#3f2236;--f-idle:#2a2848;--ink-on-fill:#ecebff;
-  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 26px -10px rgba(0,0,0,.55);--shadow-h:0 2px 6px rgba(0,0,0,.4),0 18px 40px -12px rgba(0,0,0,.65);--edge:inset 0 1px 0 rgba(255,255,255,.04);--lift:#9b6cff;color-scheme:dark}}
+html[data-theme=dark]{--page:linear-gradient(160deg,#0b1218 0%,#111a22 100%);
+  --bg:#0f1720;--panel:#16212c;--fg:#e8eef3;--muted:#93a1b0;--line:#233140;--chip:#1c2a37;
+  --accent:#14b8a6;--accent2:#2dd4bf;--ok:#34d3a6;--bad:#ff7a63;--work:#6b9bff;--idle:#3c4c5c;--grid:#1f2c39;
+  --c-done:#22c39a;--c-work:#5b8dff;--c-bad:#ff6b52;--c-idle:#3c4c5c;--c-blue:#f5b23a;
+  --f-done:#123530;--f-work:#17284a;--f-bad:#3a1f1c;--f-bad2:#3a1f1c;--f-idle:#1c2a37;--ink-on-fill:#e8eef3;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 26px -12px rgba(0,0,0,.6);--shadow-h:0 2px 6px rgba(0,0,0,.4),0 18px 40px -14px rgba(0,0,0,.7);--edge:inset 0 1px 0 rgba(255,255,255,.04);--lift:#2dd4bf;color-scheme:dark}
+@media (prefers-color-scheme:dark){html:not([data-theme=light]){--page:linear-gradient(160deg,#0b1218 0%,#111a22 100%);
+  --bg:#0f1720;--panel:#16212c;--fg:#e8eef3;--muted:#93a1b0;--line:#233140;--chip:#1c2a37;
+  --accent:#14b8a6;--accent2:#2dd4bf;--ok:#34d3a6;--bad:#ff7a63;--work:#6b9bff;--idle:#3c4c5c;--grid:#1f2c39;
+  --c-done:#22c39a;--c-work:#5b8dff;--c-bad:#ff6b52;--c-idle:#3c4c5c;--c-blue:#f5b23a;
+  --f-done:#123530;--f-work:#17284a;--f-bad:#3a1f1c;--f-bad2:#3a1f1c;--f-idle:#1c2a37;--ink-on-fill:#e8eef3;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 26px -12px rgba(0,0,0,.6);--shadow-h:0 2px 6px rgba(0,0,0,.4),0 18px 40px -14px rgba(0,0,0,.7);--edge:inset 0 1px 0 rgba(255,255,255,.04);--lift:#2dd4bf;color-scheme:dark}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--page);background-attachment:fixed;color:var(--fg);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh;--pad:clamp(0px,1.4vw,22px);padding:var(--pad)}
-.wrap{background:var(--bg);border-radius:clamp(0px,1.6vw,26px);box-shadow:0 30px 80px -30px rgba(90,70,170,.45),0 0 0 1px rgba(255,255,255,.5);padding:clamp(16px,2vw,30px) clamp(16px,2.2vw,36px)}
+.wrap{background:var(--bg);border-radius:clamp(0px,1.6vw,26px);box-shadow:0 30px 80px -34px rgba(20,33,61,.35),0 0 0 1px rgba(255,255,255,.45);padding:clamp(16px,2vw,30px) clamp(16px,2.2vw,36px)}
 @media (max-width:600px){body{padding:0}.wrap{border-radius:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -109,7 +109,6 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outlin
   <div class="card" id="k-done" data-open="done" role="button" tabindex="0" aria-label="Открыть выполненные задачи"><div class="k-l">Выполнено</div><div class="k-v ok" data-k="done">—</div><div class="k-s"><span data-k="donePct">—</span>% от всех</div><div class="prog"><i data-p="done"></i></div></div>
   <div class="card" data-open="inwork" role="button" tabindex="0" aria-label="Открыть задачи в работе"><div class="k-l">В работе</div><div class="k-v" data-k="inwork">—</div><div class="k-s">статус «В работе»</div><div class="prog"><i data-p="inwork"></i></div></div>
   <div class="card" id="k-overdue" data-open="overdue" role="button" tabindex="0" aria-label="Открыть просроченные задачи"><div class="k-l">Просрочено</div><div class="k-v bad" data-k="overdue">—</div><div class="k-s">срок прошёл, не выполнено</div><div class="prog"><i data-p="overdue"></i></div></div>
-  <div class="card" data-open="blocked" role="button" tabindex="0" aria-label="Открыть заблокированные задачи"><div class="k-l">Заблокировано</div><div class="k-v" data-k="blocked">—</div><div class="k-s">ждут решения</div><div class="prog"><i data-p="blocked"></i></div></div>
   <div class="card" data-open="notstarted" role="button" tabindex="0" aria-label="Открыть не начатые задачи"><div class="k-l">Не начато</div><div class="k-v" data-k="notstarted">—</div><div class="k-s">в очереди</div><div class="prog"><i data-p="notstarted"></i></div></div>
 </div>
 
@@ -121,7 +120,7 @@ h2{font-size:18px;font-weight:600;margin:0 0 4px;display:flex;align-items:center
 .sub{font-size:13px;color:var(--muted);margin:0 0 14px}
 .fig{position:relative;min-height:260px}
 .fig svg{display:block;width:100%}
-.fig text{font:11px Inter,system-ui,sans-serif;fill:var(--muted)}
+.fig text{font:12px Inter,system-ui,sans-serif;fill:var(--muted)}
 .b{filter:drop-shadow(0 1px 1px rgba(31,36,51,.12))}
 .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted);margin-top:8px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
@@ -130,12 +129,6 @@ h2{font-size:18px;font-weight:600;margin:0 0 4px;display:flex;align-items:center
 </style>
 <div class="main">
 <div class="grid">
-  <div class="card">
-    <h2>Задачи по месяцам</h2>
-    <p class="sub">По дате начала задачи. Нажмите на столбик — фильтр по месяцу.</p>
-    <div class="fig" id="ch-months"></div>
-    <div class="legend"><span><i style="background:var(--c-done)"></i>Выполнено</span><span><i style="background:var(--c-work)"></i>В работе</span><span><i style="background:var(--c-bad)"></i>Заблокировано</span><span><i style="background:var(--c-idle)"></i>Не начато</span></div>
-  </div>
   <div class="card">
     <h2>Нагрузка по исполнителям</h2>
     <p class="sub">Выполненные и открытые задачи. Нажмите на строку — фильтр по человеку.</p>
@@ -162,7 +155,7 @@ summary{cursor:pointer}
 @media (min-width:1200px) and (min-aspect-ratio:4/3) and (min-height:640px){
   .wrap{height:calc(100vh - 2 * var(--pad));display:flex;flex-direction:column}
   .main{flex:1;min-height:0;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
-  .grid{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);min-height:0}
+  .grid{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-height:0}
   .main .card{display:flex;flex-direction:column;min-height:0;overflow:hidden}
   .main .fig{flex:1;min-height:0}
   #ch-people{overflow-y:auto}
@@ -373,16 +366,16 @@ function renderPeople(rows) {
   const data = [...m.values()].sort((a, b) => b.total - a.total);
   if (!data.length) return note(el, state.loaded ? 'Нет задач для выбранных фильтров.' : 'Загрузка…');
   el.replaceChildren();
-  const W = el.clientWidth || 500, rh = 26, H = data.length * rh + 6, lw = Math.min(190, Math.round(W * 0.4));
+  const W = el.clientWidth || 500, rh = FIT.matches ? Math.max(26, Math.min(54, Math.floor((el.clientHeight - 6) / data.length))) : 26, H = data.length * rh + 6, bh = Math.min(rh - 10, 24), by = (rh - bh) / 2, ty = rh / 2 + 4, lw = Math.min(190, Math.round(W * 0.4));
   const maxChars = Math.max(6, Math.floor(lw / 6.6)), trunc = (s) => (s.length > maxChars ? s.slice(0, maxChars - 1) + '…' : s);
   const x = d3.scaleLinear().domain([0, d3.max(data, (r) => r.total) || 1]).range([0, Math.max(20, W - lw - 36)]);
   const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Выполненные и открытые задачи по исполнителям');
   const tip = Object.assign(document.createElement('div'), {className: 'tip', hidden: true}); el.append(tip);
   const g = svg.selectAll('g').data(data).join('g').attr('transform', (r, i) => `translate(0,${i * rh + 3})`).style('cursor', 'pointer').style('opacity', (r) => (!state.person || r.person === state.person ? 1 : 0.4));
-  g.append('text').attr('x', lw - 8).attr('y', 14).attr('text-anchor', 'end').text((r) => trunc(r.person));
-  g.append('rect').attr('class', 'b').attr('rx', 3).attr('x', lw).attr('y', 4).attr('height', rh - 10).attr('width', (r) => x(r.done)).style('fill', css('--c-done'));
-  g.append('rect').attr('class', 'b').attr('rx', 3).attr('x', (r) => lw + x(r.done)).attr('y', 4).attr('height', rh - 10).attr('width', (r) => x(r.open)).style('fill', css('--c-work'));
-  g.append('text').attr('x', (r) => lw + x(r.total) + 6).attr('y', 14).text((r) => r.total);
+  g.append('text').attr('x', lw - 8).attr('y', ty).attr('text-anchor', 'end').text((r) => trunc(r.person));
+  g.append('rect').attr('class', 'b').attr('rx', 3).attr('x', lw).attr('y', by).attr('height', bh).attr('width', (r) => x(r.done)).style('fill', css('--c-done'));
+  g.append('rect').attr('class', 'b').attr('rx', 3).attr('x', (r) => lw + x(r.done)).attr('y', by).attr('height', bh).attr('width', (r) => x(r.open)).style('fill', css('--c-work'));
+  g.append('text').attr('x', (r) => lw + x(r.total) + 6).attr('y', ty).text((r) => r.total);
   g.append('rect').attr('width', W).attr('height', rh).style('fill', 'transparent')
     .on('pointermove', (ev, r) => { fillTip(tip, r.person, ['Всего: ' + r.total, 'Выполнено: ' + r.done, 'Открыто: ' + r.open]); placeTip(tip, el, ev); })
     .on('pointerleave', () => { tip.hidden = true; })
@@ -476,7 +469,7 @@ $('#p-q').addEventListener('input', renderPanel);
 function render() {
   renderFilters();
   const rows = filtered();
-  renderKpi(rows); renderMonths(); renderPeople(rows); renderTable(rows); renderPanel();
+  renderKpi(rows); renderPeople(rows); renderTable(rows); renderPanel();
 }
 
 /* ---------- управление ---------- */
@@ -493,7 +486,7 @@ $('#f-person').addEventListener('change', (e) => { state.person = e.target.value
 $('#f-month').addEventListener('change', (e) => { state.month = e.target.value; render(); });
 $('#reset').addEventListener('click', () => { state.person = ''; state.month = ''; render(); });
 $('#refresh').addEventListener('click', load);
-let rt; const ro = new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => { if (state.loaded) { renderMonths(); renderPeople(filtered()); } }, 120); });
+let rt; const ro = new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => { if (state.loaded) renderPeople(filtered()); }, 120); });
 ro.observe(document.querySelector('.main'));
 setInterval(() => { if (!document.hidden) load(); }, CONFIG.refreshSeconds * 1000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
