@@ -70,16 +70,20 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--work);outline-
 .k-v{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(30px,3.4vw,40px);line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums}
 .k-s{font-size:13px;color:var(--muted);margin-top:2px}
 .ok{color:var(--ok)}.bad{color:var(--bad)}
+.card[data-open]{cursor:pointer;position:relative}
+.card[data-open]::after{content:"→";position:absolute;top:16px;right:18px;font-size:16px;color:var(--muted);opacity:.5}
+.card[data-open]:hover::after,.card[data-open]:focus-visible::after{opacity:1;color:var(--work)}
+.card[data-open]:focus-visible{outline:2px solid var(--work);outline-offset:2px}
 #k-done{background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--ok) 16%,transparent),transparent 60%),var(--panel)}
 #k-overdue{background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--bad) 16%,transparent),transparent 60%),var(--panel)}
 </style>
 <div class="kpis">
-  <div class="card"><div class="k-l">Всего задач</div><div class="k-v" data-k="total">—</div><div class="k-s">в выборке</div></div>
-  <div class="card" id="k-done"><div class="k-l">Выполнено</div><div class="k-v ok" data-k="done">—</div><div class="k-s"><span data-k="donePct">—</span>% от всех</div></div>
-  <div class="card"><div class="k-l">В работе</div><div class="k-v" data-k="inwork">—</div><div class="k-s">статус «В работе»</div></div>
-  <div class="card" id="k-overdue"><div class="k-l">Просрочено</div><div class="k-v bad" data-k="overdue">—</div><div class="k-s">срок прошёл, не выполнено</div></div>
-  <div class="card"><div class="k-l">Заблокировано</div><div class="k-v" data-k="blocked">—</div><div class="k-s">ждут решения</div></div>
-  <div class="card"><div class="k-l">Не начато</div><div class="k-v" data-k="notstarted">—</div><div class="k-s">в очереди</div></div>
+  <div class="card" data-open="total" role="button" tabindex="0" aria-label="Открыть все задачи"><div class="k-l">Всего задач</div><div class="k-v" data-k="total">—</div><div class="k-s">в выборке</div></div>
+  <div class="card" id="k-done" data-open="done" role="button" tabindex="0" aria-label="Открыть выполненные задачи"><div class="k-l">Выполнено</div><div class="k-v ok" data-k="done">—</div><div class="k-s"><span data-k="donePct">—</span>% от всех</div></div>
+  <div class="card" data-open="inwork" role="button" tabindex="0" aria-label="Открыть задачи в работе"><div class="k-l">В работе</div><div class="k-v" data-k="inwork">—</div><div class="k-s">статус «В работе»</div></div>
+  <div class="card" id="k-overdue" data-open="overdue" role="button" tabindex="0" aria-label="Открыть просроченные задачи"><div class="k-l">Просрочено</div><div class="k-v bad" data-k="overdue">—</div><div class="k-s">срок прошёл, не выполнено</div></div>
+  <div class="card" data-open="blocked" role="button" tabindex="0" aria-label="Открыть заблокированные задачи"><div class="k-l">Заблокировано</div><div class="k-v" data-k="blocked">—</div><div class="k-s">ждут решения</div></div>
+  <div class="card" data-open="notstarted" role="button" tabindex="0" aria-label="Открыть не начатые задачи"><div class="k-l">Не начато</div><div class="k-v" data-k="notstarted">—</div><div class="k-s">в очереди</div></div>
 </div>
 
 <style>
@@ -140,6 +144,42 @@ summary{cursor:pointer}
 </details>
 </div>
 
+<style>
+.ov{position:fixed;inset:0;background:rgba(10,14,20,.45);backdrop-filter:blur(3px);display:flex;justify-content:flex-end;z-index:50}
+.ov[hidden]{display:none}
+.panel{width:min(780px,100%);height:100%;background:var(--bg);box-shadow:-24px 0 60px rgba(0,0,0,.35);display:flex;flex-direction:column}
+@media (prefers-reduced-motion:no-preference){.ov:not([hidden]) .panel{animation:slide .22s ease-out}@keyframes slide{from{transform:translateX(40px);opacity:.4}to{transform:none;opacity:1}}}
+.ph{padding:18px 20px 14px;border-bottom:1px solid var(--line);background:var(--panel);box-shadow:0 6px 16px -10px rgba(0,0,0,.25)}
+.ph-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.ph h2{font-family:"Source Serif 4",Georgia,serif;font-weight:500;font-size:26px;line-height:1.1;margin:0}
+.ph .sub{margin:6px 0 12px}
+.x{font:inherit;font-size:22px;line-height:1;width:44px;height:44px;flex:none;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.08),var(--edge)}
+.q{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);color:var(--fg)}
+.q:focus-visible,.x:focus-visible{outline:2px solid var(--work);outline-offset:2px}
+.pb{overflow:auto;padding:16px 20px 28px;flex:1}
+.it{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;box-shadow:var(--shadow),var(--edge)}
+.it-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.it h3{font-size:16px;font-weight:600;margin:0;line-height:1.35}
+.it p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.it p b{color:var(--fg);font-weight:500}
+.meta{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--muted);margin-top:10px}
+.meta span{white-space:nowrap}.meta span.who{white-space:normal}
+.meta .bad{font-weight:500}
+</style>
+<div class="ov" id="ov" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="p-title">
+    <div class="ph">
+      <div class="ph-top">
+        <h2 id="p-title">Задачи</h2>
+        <button type="button" class="x" id="p-close" aria-label="Закрыть">×</button>
+      </div>
+      <p class="sub" id="p-sub"></p>
+      <input class="q" id="p-q" type="search" placeholder="Поиск по задаче, исполнителю, СП…" aria-label="Поиск по задачам">
+    </div>
+    <div class="pb" id="p-list"></div>
+  </div>
+</div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script>
 {
@@ -167,13 +207,14 @@ function toTasks(text) {
   if (hi < 0) throw new Error('В листе нет столбца «Статус». Проверьте, что «Сервис» — первый лист таблицы.');
   const head = rows[hi].map((x) => clean(x).toLowerCase());
   const col = (...n) => { for (const x of n) { const i = head.indexOf(x); if (i >= 0) return i; } return -1; };
-  const c = {start: col('дата начала'), task: col('задача'), desc: col('описание'), status: col('статус'), prio: col('приоритет'), who: col('исполнитель'), due: col('срок исполнения'), unit: col('сп, филиал')};
+  const c = {start: col('дата начала'), task: col('задача'), desc: col('описание'), status: col('статус'), prio: col('приоритет'), who: col('исполнитель'), due: col('срок исполнения'), unit: col('сп, филиал'), prog: col('ход работы')};
   const out = [];
   rows.slice(hi + 1).forEach((r, i) => {
     const g = (k) => (c[k] >= 0 ? r[c[k]] : '');
     const status = st(g('status')); if (!status) return;
     const task = clean(g('task')) || clean(g('desc')); if (!task) return;
-    out.push({id: i, start: iso(g('start')), due: iso(g('due')), task, status, priority: clean(g('prio')), people: clean(g('who')), unit: clean(g('unit'))});
+    const desc = clean(g('desc'));
+    out.push({id: i, start: iso(g('start')), due: iso(g('due')), task, desc: desc === task ? '' : desc, progress: clean(g('prog')), status, priority: clean(g('prio')), people: clean(g('who')), unit: clean(g('unit'))});
   });
   return out;
 }
@@ -299,10 +340,75 @@ function renderTable(rows) {
   });
 }
 
+/* ---------- панель со списком задач ---------- */
+const LISTS = {
+  total: {title: 'Все задачи', test: () => true},
+  done: {title: 'Выполненные задачи', test: (t) => t.status === DONE},
+  inwork: {title: 'Задачи в работе', test: (t) => t.status === 'В работе'},
+  overdue: {title: 'Просроченные задачи', test: (t) => t.overdue},
+  blocked: {title: 'Заблокированные задачи', test: (t) => t.status === 'Заблокировано'},
+  notstarted: {title: 'Не начатые задачи', test: (t) => t.status === 'Не начато'}
+};
+let openKey = '', lastFocus = null;
+const plural = (n) => { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? 'задача' : a >= 2 && a <= 4 && (b < 10 || b >= 20) ? 'задачи' : 'задач'; };
+
+function renderPanel() {
+  if (!openKey) return;
+  const L = LISTS[openKey];
+  const q = $('#p-q').value.trim().toLowerCase();
+  let rows = filtered().filter(L.test);
+  if (q) rows = rows.filter((t) => [t.task, t.desc, t.progress, t.people, t.unit, t.priority].join(' ').toLowerCase().includes(q));
+  rows.sort(openKey === 'done' ? (a, b) => (b.start || b.due || '').localeCompare(a.start || a.due || '')
+    : (a, b) => (b.overdue - a.overdue) || (a.due || '9999').localeCompare(b.due || '9999') || (b.start || '').localeCompare(a.start || ''));
+  $('#p-title').textContent = L.title;
+  const f = [];
+  if (state.person) f.push('исполнитель: ' + state.person);
+  if (state.month) f.push('месяц: ' + MONF[+state.month.slice(5, 7) - 1].toLowerCase() + ' ' + state.month.slice(0, 4));
+  $('#p-sub').textContent = rows.length + ' ' + plural(rows.length) + (q ? ' по запросу' : '') + (f.length ? ' · ' + f.join(', ') : ' · без фильтров');
+  const list = $('#p-list'); list.replaceChildren();
+  if (!rows.length) { const p = document.createElement('p'); p.className = 'msg'; p.textContent = q ? 'Ничего не найдено.' : 'Таких задач нет.'; list.append(p); return; }
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  rows.forEach((t) => {
+    const it = el('article', 'it');
+    const top = el('div', 'it-top');
+    top.append(el('h3', '', t.task), el('span', 'pill' + (t.status === 'Заблокировано' ? ' bad' : t.status === DONE ? ' ok' : ''), t.status));
+    it.append(top);
+    if (t.desc) it.append(el('p', '', t.desc));
+    if (t.progress) { const p = el('p'); p.append(el('b', '', 'Ход работы: '), t.progress); it.append(p); }
+    const meta = el('div', 'meta');
+    meta.append(el('span', 'who', 'Исполнитель: ' + (t.people || '—')));
+    meta.append(el('span', '', 'Начало: ' + fmtDate(t.start)));
+    meta.append(el('span', t.overdue ? 'bad' : '', 'Срок: ' + fmtDate(t.due) + (t.overdue ? ' · просрочено' : '')));
+    if (t.priority) meta.append(el('span', '', 'Приоритет: ' + t.priority));
+    if (t.unit) meta.append(el('span', '', 'СП: ' + t.unit));
+    it.append(meta);
+    list.append(it);
+  });
+}
+function openPanel(key, from) {
+  openKey = key; lastFocus = from || null;
+  $('#p-q').value = '';
+  $('#ov').hidden = false; document.body.style.overflow = 'hidden';
+  renderPanel(); $('#p-list').scrollTop = 0;
+  $('#p-close').focus();
+}
+function closePanel() {
+  openKey = ''; $('#ov').hidden = true; document.body.style.overflow = '';
+  if (lastFocus) lastFocus.focus();
+}
+document.querySelectorAll('[data-open]').forEach((c) => {
+  c.addEventListener('click', () => openPanel(c.dataset.open, c));
+  c.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPanel(c.dataset.open, c); } });
+});
+$('#p-close').addEventListener('click', closePanel);
+$('#ov').addEventListener('click', (e) => { if (e.target.id === 'ov') closePanel(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && openKey) closePanel(); });
+$('#p-q').addEventListener('input', renderPanel);
+
 function render() {
   renderFilters();
   const rows = filtered();
-  renderKpi(rows); renderMonths(); renderPeople(rows); renderTable(rows);
+  renderKpi(rows); renderMonths(); renderPeople(rows); renderTable(rows); renderPanel();
 }
 
 /* ---------- управление ---------- */
