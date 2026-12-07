@@ -10,25 +10,30 @@
 /* Данные: опубликованная копия листа «Сервис». Настройки — в CONFIG внизу файла.
    Стиль: светлая канбан-доска — пастельные голубые, бирюзовые и лососевые карточки, яркий синий акцент, Inter. */
 :root{
-  --bg:#f6f8fb;--panel:#fff;--fg:#1f2433;--muted:#6e7685;--line:#e9edf3;--chip:#f1f3f7;--accent:#1e8fff;--accent-ink:#fff;
-  --ok:#0e93ad;--bad:#e4572e;--work:#1e8fff;--idle:#c4cbd6;--grid:#edf0f5;
-  --c-done:#3cc4e0;--c-work:#1e8fff;--c-bad:#ff7f5f;--c-idle:#c4cbd6;
-  --f-done:#c3eef8;--f-work:#bfdffb;--f-bad:#ffc6b5;--f-bad2:#ffddd2;--f-idle:#eef1f5;--ink-on-fill:#1f2433;
-  --shadow:0 1px 2px rgba(31,36,51,.05),0 6px 16px -6px rgba(31,36,51,.10);--shadow-h:0 2px 4px rgba(31,36,51,.06),0 14px 30px -10px rgba(31,36,51,.22);
-  --edge:inset 0 1px 0 rgba(255,255,255,.6);--lift:#fff;--r:14px;color-scheme:light}
-html[data-theme=dark]{--bg:#161a3a;--panel:#1f2450;--fg:#eef1ff;--muted:#a3a9cc;--line:#2e3463;--chip:#272d5c;--accent:#2f9bff;
-  --ok:#5fd6ee;--bad:#ff8f73;--work:#4aa6ff;--idle:#4b5287;--grid:#2a3060;
-  --c-done:#3cc4e0;--c-work:#2f9bff;--c-bad:#ff7f5f;--c-idle:#4b5287;
-  --f-done:#17506a;--f-work:#1d3f7c;--f-bad:#6b3434;--f-bad2:#4f2d3a;--f-idle:#272d5c;--ink-on-fill:#eef1ff;
-  --shadow:0 1px 2px rgba(0,0,0,.35),0 8px 22px -8px rgba(0,0,0,.55);--shadow-h:0 2px 6px rgba(0,0,0,.45),0 18px 40px -10px rgba(0,0,0,.65);--edge:inset 0 1px 0 rgba(255,255,255,.05);--lift:#8fa0ff;color-scheme:dark}
-@media (prefers-color-scheme:dark){html:not([data-theme=light]){--bg:#161a3a;--panel:#1f2450;--fg:#eef1ff;--muted:#a3a9cc;--line:#2e3463;--chip:#272d5c;--accent:#2f9bff;
-  --ok:#5fd6ee;--bad:#ff8f73;--work:#4aa6ff;--idle:#4b5287;--grid:#2a3060;
-  --c-done:#3cc4e0;--c-work:#2f9bff;--c-bad:#ff7f5f;--c-idle:#4b5287;
-  --f-done:#17506a;--f-work:#1d3f7c;--f-bad:#6b3434;--f-bad2:#4f2d3a;--f-idle:#272d5c;--ink-on-fill:#eef1ff;
-  --shadow:0 1px 2px rgba(0,0,0,.35),0 8px 22px -8px rgba(0,0,0,.55);--shadow-h:0 2px 6px rgba(0,0,0,.45),0 18px 40px -10px rgba(0,0,0,.65);--edge:inset 0 1px 0 rgba(255,255,255,.05);--lift:#8fa0ff;color-scheme:dark}}
+  --page:linear-gradient(135deg,#f6dcf3 0%,#e3dcff 45%,#c9d7ff 100%);
+  --bg:#f7f8fc;--panel:#fff;--fg:#2b2f45;--muted:#8a90a6;--line:#eef0f6;--chip:#f3f4f9;
+  --accent:#8b5cf6;--accent2:#b45cf0;--accent-ink:#fff;
+  --ok:#1fa98d;--bad:#e8456a;--work:#8b5cf6;--idle:#c3c8d8;--grid:#f0f1f7;
+  --c-done:#2ec4a6;--c-work:#8b5cf6;--c-bad:#f0506e;--c-idle:#c3c8d8;--c-blue:#4a8cff;
+  --f-done:#e6f8f4;--f-work:#f1ebff;--f-bad:#fdeaef;--f-bad2:#fdeaef;--f-idle:#f1f2f7;--ink-on-fill:#2b2f45;
+  --shadow:0 1px 2px rgba(80,70,140,.04),0 8px 24px -10px rgba(80,70,140,.16);--shadow-h:0 2px 6px rgba(80,70,140,.08),0 18px 36px -12px rgba(80,70,140,.28);
+  --edge:inset 0 1px 0 rgba(255,255,255,.6);--lift:#fff;--r:16px;color-scheme:light}
+html[data-theme=dark]{--page:linear-gradient(135deg,#2a1d47 0%,#1d1b3d 50%,#16223f 100%);
+  --bg:#17162b;--panel:#211f3a;--fg:#ecebff;--muted:#9c99c2;--line:#2e2b4d;--chip:#2a2848;
+  --accent:#9b6cff;--accent2:#c06cf5;--ok:#43d8b9;--bad:#ff6f8c;--work:#a07dff;--idle:#4a4870;--grid:#2a2846;
+  --c-done:#35cfae;--c-work:#9b6cff;--c-bad:#ff5f7e;--c-idle:#4a4870;--c-blue:#5f9bff;
+  --f-done:#173a3b;--f-work:#2d2558;--f-bad:#3f2236;--f-bad2:#3f2236;--f-idle:#2a2848;--ink-on-fill:#ecebff;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 26px -10px rgba(0,0,0,.55);--shadow-h:0 2px 6px rgba(0,0,0,.4),0 18px 40px -12px rgba(0,0,0,.65);--edge:inset 0 1px 0 rgba(255,255,255,.04);--lift:#9b6cff;color-scheme:dark}
+@media (prefers-color-scheme:dark){html:not([data-theme=light]){--page:linear-gradient(135deg,#2a1d47 0%,#1d1b3d 50%,#16223f 100%);
+  --bg:#17162b;--panel:#211f3a;--fg:#ecebff;--muted:#9c99c2;--line:#2e2b4d;--chip:#2a2848;
+  --accent:#9b6cff;--accent2:#c06cf5;--ok:#43d8b9;--bad:#ff6f8c;--work:#a07dff;--idle:#4a4870;--grid:#2a2846;
+  --c-done:#35cfae;--c-work:#9b6cff;--c-bad:#ff5f7e;--c-idle:#4a4870;--c-blue:#5f9bff;
+  --f-done:#173a3b;--f-work:#2d2558;--f-bad:#3f2236;--f-bad2:#3f2236;--f-idle:#2a2848;--ink-on-fill:#ecebff;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 26px -10px rgba(0,0,0,.55);--shadow-h:0 2px 6px rgba(0,0,0,.4),0 18px 40px -12px rgba(0,0,0,.65);--edge:inset 0 1px 0 rgba(255,255,255,.04);--lift:#9b6cff;color-scheme:dark}}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
-.wrap{padding:clamp(16px,2.2vw,32px) clamp(16px,2.5vw,40px)}
+body{margin:0;background:var(--page);background-attachment:fixed;color:var(--fg);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh;--pad:clamp(0px,1.4vw,22px);padding:var(--pad)}
+.wrap{background:var(--bg);border-radius:clamp(0px,1.6vw,26px);box-shadow:0 30px 80px -30px rgba(90,70,170,.45),0 0 0 1px rgba(255,255,255,.5);padding:clamp(16px,2vw,30px) clamp(16px,2.2vw,36px)}
+@media (max-width:600px){body{padding:0}.wrap{border-radius:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -44,11 +49,11 @@ h1{font-weight:700;font-size:clamp(26px,2.4vw,34px);line-height:1.1;letter-spaci
 .seg{display:inline-flex;padding:4px;border-radius:14px;background:var(--chip)}
 .seg button{font:inherit;font-size:15px;border:0;background:transparent;color:var(--fg);padding:8px 16px;border-radius:10px;cursor:pointer;min-height:40px}
 .seg button[aria-pressed=true]{background:var(--panel);box-shadow:0 1px 3px rgba(31,36,51,.12),0 4px 10px -4px rgba(31,36,51,.15);font-weight:500}
-.btn,select{font:inherit;font-size:15px;border:0;border-radius:12px;padding:10px 16px;color:var(--fg);background:var(--chip);min-height:44px}
+.btn,select{font:inherit;font-size:15px;border:1px solid var(--line);border-radius:12px;padding:10px 16px;color:var(--fg);background:var(--panel);min-height:44px;box-shadow:0 1px 2px rgba(80,70,140,.05)}
 .btn{cursor:pointer}
 .btn:hover,select:hover{background:color-mix(in srgb,var(--chip) 85%,var(--fg) 6%)}
-.btn.primary{background:var(--accent);color:var(--accent-ink);font-weight:500;box-shadow:0 6px 16px -6px color-mix(in srgb,var(--accent) 70%,transparent)}
-.btn.primary:hover{background:color-mix(in srgb,var(--accent) 88%,#000 12%)}
+.btn.primary{background:linear-gradient(135deg,var(--accent2),var(--accent));color:var(--accent-ink);font-weight:500;box-shadow:0 8px 18px -8px color-mix(in srgb,var(--accent) 80%,transparent)}
+.btn.primary:hover{filter:brightness(1.07)}
 select{max-width:100%;padding-right:36px}
 button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .stamp{font-size:13px;color:var(--muted)}
@@ -76,34 +81,36 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outlin
 </div>
 
 <style>
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:14px;margin-bottom:18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px;margin-bottom:18px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
-@media (prefers-reduced-motion:no-preference){.card{transition:transform .2s ease,box-shadow .2s ease}.kpis .card:hover{transform:translateY(-2px);box-shadow:var(--shadow-h)}}
-.k-l{font-size:15px;font-weight:500;color:var(--ink-on-fill);display:flex;align-items:center;gap:8px}
-.k-l::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--dot,var(--muted));flex:none}
-.k-v{font-size:clamp(30px,2.6vw,40px);font-weight:700;letter-spacing:-.02em;line-height:1.1;margin-top:8px;font-variant-numeric:tabular-nums;color:var(--ink-on-fill)}
-.k-s{font-size:13px;color:color-mix(in srgb,var(--ink-on-fill) 65%,transparent);margin-top:2px}
+@media (prefers-reduced-motion:no-preference){.card{transition:transform .2s ease,box-shadow .2s ease}.kpis .card:hover{transform:translateY(-3px);box-shadow:var(--shadow-h)}}
+.k-l{font-size:15px;font-weight:600;color:var(--fg);display:flex;align-items:center;gap:10px}
+.k-l::before{content:var(--ic,"•");display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--dot,var(--muted));color:#fff;font-size:15px;font-weight:700;flex:none;box-shadow:0 6px 14px -6px var(--dot,transparent)}
+.k-v{font-size:clamp(28px,2.4vw,38px);font-weight:700;letter-spacing:-.02em;line-height:1.1;margin-top:12px;font-variant-numeric:tabular-nums;color:var(--fg)}
+.k-s{font-size:13px;color:var(--muted);margin-top:2px}
+.prog{height:6px;border-radius:99px;background:var(--chip);margin-top:12px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;border-radius:99px;background:var(--dot,var(--accent));transition:width .6s ease}
 .ok{color:var(--ok)}.bad{color:var(--bad)}
-.kpis .card{border:0;box-shadow:0 1px 2px rgba(31,36,51,.04)}
 .card[data-open]{cursor:pointer;position:relative}
-.card[data-open]::after{content:"→";position:absolute;top:16px;right:18px;font-size:16px;color:var(--ink-on-fill);opacity:.35}
-.card[data-open]:hover::after,.card[data-open]:focus-visible::after{opacity:.9}
+.card[data-open]::after{content:"↗";position:absolute;top:18px;right:18px;font-size:15px;color:var(--muted);opacity:.6}
+.card[data-open]:hover::after,.card[data-open]:focus-visible::after{opacity:1;color:var(--accent)}
 .card[data-open]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-[data-open=total]{background:var(--panel)!important;border:1px solid var(--line)!important;--dot:var(--fg)}
-[data-open=done]{background:var(--f-done);--dot:var(--c-done)}
-[data-open=inwork]{background:var(--f-work);--dot:var(--c-work)}
-[data-open=overdue]{background:var(--f-bad);--dot:var(--c-bad)}
-[data-open=blocked]{background:var(--f-bad2);--dot:var(--c-bad)}
-[data-open=notstarted]{background:var(--f-idle);--dot:var(--c-idle)}
-.kpis .k-v.ok,.kpis .k-v.bad{color:var(--ink-on-fill)}
+[data-open=total]{--dot:linear-gradient(135deg,var(--accent2),var(--accent));--ic:"≡"}
+[data-open=total] .k-l::before{background:var(--dot);box-shadow:0 6px 14px -6px var(--accent)}
+[data-open=done]{--dot:var(--c-done);--ic:"✓"}
+[data-open=inwork]{--dot:var(--c-work);--ic:"▸"}
+[data-open=overdue]{--dot:var(--c-bad);--ic:"!"}
+[data-open=blocked]{--dot:#f59e0b;--ic:"‖"}
+[data-open=notstarted]{--dot:var(--c-blue);--ic:"○"}
+.kpis .k-v.ok,.kpis .k-v.bad{color:var(--fg)}
 </style>
 <div class="kpis">
-  <div class="card" data-open="total" role="button" tabindex="0" aria-label="Открыть все задачи"><div class="k-l">Всего задач</div><div class="k-v" data-k="total">—</div><div class="k-s">в выборке</div></div>
-  <div class="card" id="k-done" data-open="done" role="button" tabindex="0" aria-label="Открыть выполненные задачи"><div class="k-l">Выполнено</div><div class="k-v ok" data-k="done">—</div><div class="k-s"><span data-k="donePct">—</span>% от всех</div></div>
-  <div class="card" data-open="inwork" role="button" tabindex="0" aria-label="Открыть задачи в работе"><div class="k-l">В работе</div><div class="k-v" data-k="inwork">—</div><div class="k-s">статус «В работе»</div></div>
-  <div class="card" id="k-overdue" data-open="overdue" role="button" tabindex="0" aria-label="Открыть просроченные задачи"><div class="k-l">Просрочено</div><div class="k-v bad" data-k="overdue">—</div><div class="k-s">срок прошёл, не выполнено</div></div>
-  <div class="card" data-open="blocked" role="button" tabindex="0" aria-label="Открыть заблокированные задачи"><div class="k-l">Заблокировано</div><div class="k-v" data-k="blocked">—</div><div class="k-s">ждут решения</div></div>
-  <div class="card" data-open="notstarted" role="button" tabindex="0" aria-label="Открыть не начатые задачи"><div class="k-l">Не начато</div><div class="k-v" data-k="notstarted">—</div><div class="k-s">в очереди</div></div>
+  <div class="card" data-open="total" role="button" tabindex="0" aria-label="Открыть все задачи"><div class="k-l">Всего задач</div><div class="k-v" data-k="total">—</div><div class="k-s">в выборке</div><div class="prog"><i data-p="total"></i></div></div>
+  <div class="card" id="k-done" data-open="done" role="button" tabindex="0" aria-label="Открыть выполненные задачи"><div class="k-l">Выполнено</div><div class="k-v ok" data-k="done">—</div><div class="k-s"><span data-k="donePct">—</span>% от всех</div><div class="prog"><i data-p="done"></i></div></div>
+  <div class="card" data-open="inwork" role="button" tabindex="0" aria-label="Открыть задачи в работе"><div class="k-l">В работе</div><div class="k-v" data-k="inwork">—</div><div class="k-s">статус «В работе»</div><div class="prog"><i data-p="inwork"></i></div></div>
+  <div class="card" id="k-overdue" data-open="overdue" role="button" tabindex="0" aria-label="Открыть просроченные задачи"><div class="k-l">Просрочено</div><div class="k-v bad" data-k="overdue">—</div><div class="k-s">срок прошёл, не выполнено</div><div class="prog"><i data-p="overdue"></i></div></div>
+  <div class="card" data-open="blocked" role="button" tabindex="0" aria-label="Открыть заблокированные задачи"><div class="k-l">Заблокировано</div><div class="k-v" data-k="blocked">—</div><div class="k-s">ждут решения</div><div class="prog"><i data-p="blocked"></i></div></div>
+  <div class="card" data-open="notstarted" role="button" tabindex="0" aria-label="Открыть не начатые задачи"><div class="k-l">Не начато</div><div class="k-v" data-k="notstarted">—</div><div class="k-s">в очереди</div><div class="prog"><i data-p="notstarted"></i></div></div>
 </div>
 
 <style>
@@ -142,17 +149,18 @@ h2{font-size:18px;font-weight:600;margin:0 0 4px;display:flex;align-items:center
 table{width:100%;border-collapse:collapse;font-size:14px}
 th{font-size:13px;color:var(--muted);font-weight:500;text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
 td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-tbody tr:hover td{background:color-mix(in srgb,var(--fg) 4%,transparent)}
+tbody tr:hover td{background:color-mix(in srgb,var(--accent) 6%,transparent)}
 td.task{min-width:200px}
 .date{white-space:nowrap;font-variant-numeric:tabular-nums}
-.pill{display:inline-block;font-size:13px;font-weight:500;padding:3px 10px;border-radius:7px;white-space:nowrap;background:var(--c-idle);color:#fff}
-.pill.s-done{background:var(--c-done)}.pill.s-work{background:var(--c-work)}.pill.s-bad{background:var(--c-bad)}
+.pill{--pc:var(--muted);display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;padding:4px 10px;border-radius:8px;white-space:nowrap;background:color-mix(in srgb,var(--pc) 13%,transparent);color:var(--pc)}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pc)}
+.pill.s-done{--pc:var(--ok)}.pill.s-work{--pc:var(--work)}.pill.s-bad{--pc:var(--bad)}
 th{position:sticky;top:0;background:var(--panel);z-index:1}
 details{margin-top:14px;font-size:13px;color:var(--muted)}
 summary{cursor:pointer}
 /* 16:9 — весь дашборд помещается в один экран */
 @media (min-width:1200px) and (min-aspect-ratio:4/3) and (min-height:640px){
-  .wrap{height:100vh;display:flex;flex-direction:column}
+  .wrap{height:calc(100vh - 2 * var(--pad));display:flex;flex-direction:column}
   .main{flex:1;min-height:0;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
   .grid{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);min-height:0}
   .main .card{display:flex;flex-direction:column;min-height:0;overflow:hidden}
@@ -160,6 +168,15 @@ summary{cursor:pointer}
   #ch-people{overflow-y:auto}
   .main .scroll{flex:1;min-height:0;overflow:auto}
   details{margin-top:10px}
+}
+@media (min-width:1200px) and (min-aspect-ratio:4/3) and (min-height:640px) and (max-height:1000px){
+  h1{font-size:26px;margin-bottom:2px}.lede{margin-bottom:10px;font-size:15px}.bar{margin-bottom:12px}
+  .btn,select,.seg button{min-height:38px;padding-top:6px;padding-bottom:6px}
+  .kpis{gap:12px;margin-bottom:12px}.kpis .card{padding:14px 16px}
+  .k-l::before{width:28px;height:28px;border-radius:9px;font-size:13px}
+  .k-v{margin-top:6px;font-size:30px}.prog{margin-top:8px}
+  .main .card{padding:14px 18px}.grid .sub{display:none}.main h2{font-size:16px}
+  .legend{margin-top:4px}details{display:none}
 }
 </style>
 <div class="card">
@@ -194,9 +211,9 @@ summary{cursor:pointer}
 .q{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);color:var(--fg)}
 .q:focus-visible,.x:focus-visible{outline:2px solid var(--work);outline-offset:2px}
 .pb{overflow:auto;padding:16px 20px 28px;flex:1}
-.it{background:var(--f-work);border-radius:12px;padding:14px 16px;margin-bottom:10px;color:var(--ink-on-fill);box-shadow:0 1px 2px rgba(31,36,51,.05)}
-.it.s-done{background:var(--f-done)}.it.s-bad{background:var(--f-bad)}.it.s-idle{background:var(--f-idle)}
-.it p,.it .meta{color:color-mix(in srgb,var(--ink-on-fill) 72%,transparent)!important}
+.it{--sc:var(--c-work);background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--sc);border-radius:14px;padding:14px 16px;margin-bottom:10px;color:var(--fg);box-shadow:var(--shadow)}
+.it.s-done{--sc:var(--c-done)}.it.s-bad{--sc:var(--c-bad)}.it.s-idle{--sc:var(--c-idle)}
+.it p,.it .meta{color:var(--muted)!important}
 .it .meta .bad{color:var(--bad)!important}
 .it-top .pill{flex:none}
 .it-head{display:flex;gap:12px;align-items:flex-start}
@@ -293,6 +310,7 @@ const sCls = (t) => (t.status === DONE ? 's-done' : t.overdue || t.status === '�
 const initials = (p) => { const n = String(p || '').split(',')[0].trim().split(/\s+/).filter(Boolean); return n.length ? (n[0][0] + (n[1] ? n[1][0] : '')).toUpperCase() : '—'; };
 const AV = ['#7b61ff', '#ff6b8b', '#1e8fff', '#f5a524', '#17b5a6', '#e4572e', '#5a67d8'];
 const avColor = (p) => { const s = String(p || '').split(',')[0].trim(); let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return AV[h % AV.length]; };
+const FIT = matchMedia('(min-width:1200px) and (min-aspect-ratio:4/3) and (min-height:640px)');
 const fmtDate = (s) => (s ? s.slice(8, 10) + '.' + s.slice(5, 7) + '.' + s.slice(0, 4) : '—');
 const note = (el, text, cls = 'msg') => { el.replaceChildren(); const p = document.createElement('p'); p.className = cls; p.textContent = text; el.append(p); };
 const placeTip = (tip, el, ev) => { const [px, py] = d3.pointer(ev, el); tip.style.left = Math.max(0, Math.min(px + 12, el.clientWidth - tip.offsetWidth - 4)) + 'px'; tip.style.top = Math.max(0, py - 10) + 'px'; };
@@ -311,6 +329,7 @@ function renderKpi(rows) {
   const total = rows.length, done = n(DONE);
   const k = {total, done, inwork: n('В работе'), blocked: n('Заблокировано'), notstarted: n('Не начато'), overdue: rows.filter((t) => t.overdue).length, donePct: total ? Math.round(done / total * 100) : 0};
   document.querySelectorAll('[data-k]').forEach((el) => { el.textContent = state.loaded ? String(k[el.dataset.k]) : '—'; });
+  document.querySelectorAll('[data-p]').forEach((el) => { const v = el.dataset.p === 'total' ? (total ? 100 : 0) : (total ? k[el.dataset.p] / total * 100 : 0); el.style.width = (state.loaded ? Math.max(v ? 2 : 0, v) : 0) + '%'; });
   const lede = $('#lede');
   if (state.error) { lede.textContent = state.error; lede.className = 'lede err'; return; }
   lede.className = 'lede';
@@ -326,7 +345,7 @@ function renderMonths() {
   if (!rows.length) return note(el, state.loaded ? 'Нет задач для выбранных фильтров.' : 'Загрузка…');
   el.replaceChildren();
   const keys = [['done', 'Выполнено', css('--c-done')], ['inwork', 'В работе', css('--c-work')], ['blocked', 'Заблокировано', css('--c-bad')], ['notstarted', 'Не начато', css('--c-idle')]];
-  const W = el.clientWidth || 600, H = el.clientHeight > 80 ? Math.min(el.clientHeight, 560) : 260, mg = {t: 18, r: 6, b: 24, l: 32};
+  const W = el.clientWidth || 600, H = FIT.matches ? Math.max(120, Math.min(el.clientHeight, 560)) : 260, mg = {t: 18, r: 6, b: 24, l: 32};
   const x = d3.scaleBand().domain(rows.map((r) => r.month)).range([mg.l, W - mg.r]).padding(0.25);
   const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.total) || 1]).nice().range([H - mg.b, mg.t]);
   const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Количество задач по месяцам и статусам');
