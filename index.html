@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Задачи ОУКО · Сервис</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap">
+<style>
+/* Данные: Google-таблица «Список задач ОУКО», лист «Сервис». Настройки — в CONFIG внизу файла. */
+:root{
+  --bg:#eceff5;--panel:#fff;--fg:#141a26;--muted:#5b6475;--line:#dde3ec;--ok:#1f9d63;--bad:#d23c3c;--work:#3b6fd8;--idle:#b6bfcc;--grid:#e4e9f0;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 10px 26px -8px rgba(15,23,42,.18);--shadow-h:0 2px 4px rgba(15,23,42,.08),0 18px 40px -10px rgba(15,23,42,.28);
+  --edge:inset 0 1px 0 rgba(255,255,255,.6);--lift:#fff;--r:14px;color-scheme:light}
+html[data-theme=dark]{--bg:#0d1219;--panel:#161d28;--fg:#e8ecf3;--muted:#9aa4b5;--line:#263142;--ok:#3ccf8e;--bad:#ff6b6b;--work:#6f9bff;--idle:#4a5568;--grid:#222c3b;
+  --shadow:0 1px 2px rgba(0,0,0,.45),0 12px 30px -8px rgba(0,0,0,.65);--shadow-h:0 2px 6px rgba(0,0,0,.55),0 20px 44px -10px rgba(0,0,0,.75);--edge:inset 0 1px 0 rgba(255,255,255,.06);--lift:#9fb6ff;color-scheme:dark}
+@media (prefers-color-scheme:dark){html:not([data-theme=light]){--bg:#0d1219;--panel:#161d28;--fg:#e8ecf3;--muted:#9aa4b5;--line:#263142;--ok:#3ccf8e;--bad:#ff6b6b;--work:#6f9bff;--idle:#4a5568;--grid:#222c3b;
+  --shadow:0 1px 2px rgba(0,0,0,.45),0 12px 30px -8px rgba(0,0,0,.65);--shadow-h:0 2px 6px rgba(0,0,0,.55),0 20px 44px -10px rgba(0,0,0,.75);--edge:inset 0 1px 0 rgba(255,255,255,.06);--lift:#9fb6ff;color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 500px at 0% 0%,color-mix(in srgb,var(--work) 10%,transparent),transparent 70%),var(--bg);background-attachment:fixed;color:var(--fg);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:8px}
+h1{font-family:"Source Serif 4",Georgia,serif;font-weight:500;font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+.lede{color:var(--muted);margin:0 0 24px;max-width:70ch}
+.lede b{color:var(--fg);font-weight:600;font-variant-numeric:tabular-nums}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;padding:3px;border-radius:999px;background:var(--panel);border:1px solid var(--line);box-shadow:inset 0 1px 3px rgba(0,0,0,.10)}
+.seg button{font:inherit;font-size:13px;border:0;background:transparent;color:var(--muted);padding:6px 12px;border-radius:999px;cursor:pointer;min-height:34px}
+.seg button[aria-pressed=true]{background:var(--fg);color:var(--panel);box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.btn,select{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--fg);background:var(--panel);min-height:40px;box-shadow:0 1px 2px rgba(0,0,0,.08),var(--edge)}
+.btn{cursor:pointer}
+select{max-width:100%;padding-right:32px}
+button:focus-visible,select:focus-visible{outline:2px solid var(--work);outline-offset:2px}
+.stamp{font-size:13px;color:var(--muted)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:24px}
+</style>
+<div class="top">
+  <div>
+    <h1>Задачи ОУКО · Сервис</h1>
+    <p class="lede" id="lede">Загружаю данные из таблицы…</p>
+  </div>
+  <div class="actions">
+    <div class="seg" role="group" aria-label="Тема оформления">
+      <button type="button" data-theme-set="auto" aria-pressed="true">Авто</button>
+      <button type="button" data-theme-set="light" aria-pressed="false">Светлая</button>
+      <button type="button" data-theme-set="dark" aria-pressed="false">Тёмная</button>
+    </div>
+    <button type="button" class="btn" id="refresh">Обновить</button>
+    <span class="stamp" id="stamp"></span>
+  </div>
+</div>
+<div class="bar">
+  <select id="f-person" aria-label="Исполнитель"><option value="">Все исполнители</option></select>
+  <select id="f-month" aria-label="Месяц"><option value="">Все месяцы</option></select>
+  <button type="button" class="btn" id="reset">Сбросить фильтры</button>
+</div>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px;margin-bottom:24px}
+.card{background:linear-gradient(180deg,color-mix(in srgb,var(--panel) 94%,var(--lift) 6%),var(--panel));border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow),var(--edge)}
+@media (prefers-reduced-motion:no-preference){.card{transition:transform .2s ease,box-shadow .2s ease}.card:hover{transform:translateY(-2px);box-shadow:var(--shadow-h),var(--edge)}}
+.k-l{font-size:13px;color:var(--muted)}
+.k-v{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(30px,3.4vw,40px);line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums}
+.k-s{font-size:13px;color:var(--muted);margin-top:2px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+#k-done{background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--ok) 16%,transparent),transparent 60%),var(--panel)}
+#k-overdue{background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--bad) 16%,transparent),transparent 60%),var(--panel)}
+</style>
+<div class="kpis">
+  <div class="card"><div class="k-l">Всего задач</div><div class="k-v" data-k="total">—</div><div class="k-s">в выборке</div></div>
+  <div class="card" id="k-done"><div class="k-l">Выполнено</div><div class="k-v ok" data-k="done">—</div><div class="k-s"><span data-k="donePct">—</span>% от всех</div></div>
+  <div class="card"><div class="k-l">В работе</div><div class="k-v" data-k="inwork">—</div><div class="k-s">статус «В работе»</div></div>
+  <div class="card" id="k-overdue"><div class="k-l">Просрочено</div><div class="k-v bad" data-k="overdue">—</div><div class="k-s">срок прошёл, не выполнено</div></div>
+  <div class="card"><div class="k-l">Заблокировано</div><div class="k-v" data-k="blocked">—</div><div class="k-s">ждут решения</div></div>
+  <div class="card"><div class="k-l">Не начато</div><div class="k-v" data-k="notstarted">—</div><div class="k-s">в очереди</div></div>
+</div>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:14px;margin-bottom:24px}
+h2{font-size:18px;font-weight:600;margin:0 0 4px}
+.sub{font-size:13px;color:var(--muted);margin:0 0 14px}
+.fig{position:relative;min-height:260px}
+.fig svg{display:block;width:100%}
+.fig text{font:11px Inter,system-ui,sans-serif;fill:var(--muted)}
+.b{filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow-h);border-radius:10px;padding:6px 10px;font-size:12px;white-space:nowrap;z-index:2}
+.msg{color:var(--muted);font-size:14px}.err{color:var(--bad);font-size:14px}
+</style>
+<div class="grid">
+  <div class="card">
+    <h2>Задачи по месяцам</h2>
+    <p class="sub">По дате начала задачи. Нажмите на столбик — фильтр по месяцу.</p>
+    <div class="fig" id="ch-months"></div>
+    <div class="legend"><span><i style="background:var(--ok)"></i>Выполнено</span><span><i style="background:var(--work)"></i>В работе</span><span><i style="background:var(--bad)"></i>Заблокировано</span><span><i style="background:var(--idle)"></i>Не начато</span></div>
+  </div>
+  <div class="card">
+    <h2>Нагрузка по исполнителям</h2>
+    <p class="sub">Выполненные и открытые задачи. Нажмите на строку — фильтр по человеку.</p>
+    <div class="fig" id="ch-people"></div>
+    <div class="legend"><span><i style="background:var(--ok)"></i>Выполнено</span><span><i style="background:var(--work)"></i>Открыто</span></div>
+  </div>
+</div>
+
+<style>
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-size:13px;color:var(--muted);font-weight:500;text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:hover td{background:color-mix(in srgb,var(--fg) 4%,transparent)}
+td.task{min-width:240px}
+.date{white-space:nowrap;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font-size:12px;padding:1px 9px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+details{margin-top:24px;font-size:13px;color:var(--muted)}
+summary{cursor:pointer}
+</style>
+<div class="card">
+  <h2>Открытые задачи</h2>
+  <p class="sub">Сначала просроченные, затем по ближайшему сроку.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Срок</th><th>Задача</th><th>Исполнитель</th><th>СП, филиал</th><th>Статус</th><th>Приоритет</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</div>
+
+<details>
+  <summary>Как считаются показатели</summary>
+  <p>Данные берутся из опубликованной копии листа «Сервис» Google-таблицы «Список задач ОУКО» при открытии страницы, каждую минуту и по кнопке «Обновить». Google обновляет опубликованную копию с задержкой до 5 минут. Строки без статуса (заголовки недель, «Ежедневные задачи») не учитываются. «Исполнено» и «Выполнено» считаются одним статусом.</p>
+  <p>Просрочено — задача не выполнена, а срок исполнения раньше сегодняшней даты. Задача с несколькими исполнителями засчитывается каждому из них в графике нагрузки, но один раз — в сводных цифрах.</p>
+</details>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+{
+const CONFIG = {
+  // Опубликованная копия листа «Сервис» (Файл → Поделиться → Опубликовать в интернете). Ссылка не открывает саму таблицу.
+  publishedCsvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vR4CqSJt-PQ9YC86D9RzGCz4UcEEtIZx4QNwd3IVNARPs4ULc3e1iSWKX2rW_1xk38rOGXH-gTIktzN/pub?gid=0&single=true&output=csv',
+  refreshSeconds: 60
+};
+const DONE = 'Выполнено';
+const MON = ['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
+const MONF = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+const $ = (s) => document.querySelector(s);
+const state = {tasks: [], person: '', month: '', error: '', loaded: false};
+
+/* ---------- данные ---------- */
+const parseCsv = (s) => { const rows = []; let row = [], cell = '', q = false; for (let i = 0; i < s.length; i++) { const c = s[i]; if (q) { if (c === '"') { if (s[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; } else if (c === '"') q = true; else if (c === ',') { row.push(cell); cell = ''; } else if (c === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; } else if (c !== '\r') cell += c; } row.push(cell); rows.push(row); return rows; };
+const iso = (v) => { const s = String(v || '').trim(); let m = s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})/); if (m) return m[3] + '-' + m[2].padStart(2, '0') + '-' + m[1].padStart(2, '0'); m = s.match(/^(\d{4})-(\d{2})-(\d{2})/); if (m) return m[0]; m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/); if (m) return m[3] + '-' + m[1].padStart(2, '0') + '-' + m[2].padStart(2, '0'); return null; };
+const st = (v) => { const s = String(v || '').trim().toLowerCase(); if (!s) return ''; if (s.startsWith('выполн') || s.startsWith('исполн')) return DONE; if (s.startsWith('в работ')) return 'В работе'; if (s.startsWith('заблок')) return 'Заблокировано'; if (s.startsWith('не начат')) return 'Не начато'; return s[0].toUpperCase() + s.slice(1); };
+const clean = (v) => String(v || '').replace(/\s+/g, ' ').trim();
+const peopleOf = (t) => t.people.split(',').map((s) => s.trim()).filter(Boolean);
+
+function toTasks(text) {
+  const rows = parseCsv(text.replace(/^﻿/, '')).filter((r) => r.some((c) => c.trim()));
+  const hi = rows.findIndex((r) => r.some((c) => clean(c).toLowerCase() === 'статус'));
+  if (hi < 0) throw new Error('В листе нет столбца «Статус». Проверьте, что «Сервис» — первый лист таблицы.');
+  const head = rows[hi].map((x) => clean(x).toLowerCase());
+  const col = (...n) => { for (const x of n) { const i = head.indexOf(x); if (i >= 0) return i; } return -1; };
+  const c = {start: col('дата начала'), task: col('задача'), desc: col('описание'), status: col('статус'), prio: col('приоритет'), who: col('исполнитель'), due: col('срок исполнения'), unit: col('сп, филиал')};
+  const out = [];
+  rows.slice(hi + 1).forEach((r, i) => {
+    const g = (k) => (c[k] >= 0 ? r[c[k]] : '');
+    const status = st(g('status')); if (!status) return;
+    const task = clean(g('task')) || clean(g('desc')); if (!task) return;
+    out.push({id: i, start: iso(g('start')), due: iso(g('due')), task, status, priority: clean(g('prio')), people: clean(g('who')), unit: clean(g('unit'))});
+  });
+  return out;
+}
+
+async function load() {
+  const url = CONFIG.publishedCsvUrl;
+  try {
+    const res = await fetch(url + (url.includes('?') ? '&' : '?') + '_=' + Date.now(), {cache: 'no-store'});
+    const text = await res.text();
+    if (!res.ok || /^\s*<!DOCTYPE|<html/i.test(text)) throw new Error('Опубликованная копия листа недоступна.');
+    state.tasks = toTasks(text);
+    state.error = ''; state.loaded = true;
+    $('#stamp').textContent = 'Обновлено в ' + new Date().toLocaleTimeString('ru-RU', {hour: '2-digit', minute: '2-digit'});
+  } catch (e) {
+    state.error = (e && e.message && !/fetch/i.test(e.message) ? e.message : 'Не удалось получить данные.') + ' Проверьте, что лист «Сервис» опубликован: «Файл → Поделиться → Опубликовать в интернете».';
+  }
+  render();
+}
+
+/* ---------- расчёты ---------- */
+const todayIso = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const monthOf = (t) => (t.start || t.due || '').slice(0, 7);
+function filtered(withMonth = true) {
+  const today = todayIso();
+  return state.tasks.filter((t) => (!state.person || peopleOf(t).includes(state.person)) && (!withMonth || !state.month || monthOf(t) === state.month))
+    .map((t) => ({...t, overdue: t.status !== DONE && !!t.due && t.due < today}));
+}
+
+/* ---------- отрисовка ---------- */
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const monLabel = (k) => MON[+k.slice(5, 7) - 1] + ' ' + k.slice(2, 4);
+const fmtDate = (s) => (s ? s.slice(8, 10) + '.' + s.slice(5, 7) + '.' + s.slice(0, 4) : '—');
+const note = (el, text, cls = 'msg') => { el.replaceChildren(); const p = document.createElement('p'); p.className = cls; p.textContent = text; el.append(p); };
+const placeTip = (tip, el, ev) => { const [px, py] = d3.pointer(ev, el); tip.style.left = Math.max(0, Math.min(px + 12, el.clientWidth - tip.offsetWidth - 4)) + 'px'; tip.style.top = Math.max(0, py - 10) + 'px'; };
+const fillTip = (tip, title, lines) => { tip.hidden = false; tip.replaceChildren(); const b = document.createElement('b'); b.textContent = title; tip.append(b); lines.forEach((l) => { const d = document.createElement('div'); d.textContent = l; tip.append(d); }); };
+
+function renderFilters() {
+  const names = [...new Set(state.tasks.flatMap(peopleOf))].sort((a, b) => a.localeCompare(b, 'ru'));
+  const months = [...new Set(state.tasks.map(monthOf).filter(Boolean))].sort().reverse();
+  const p = $('#f-person'), m = $('#f-month');
+  if (document.activeElement !== p) { p.replaceChildren(new Option('Все исполнители', ''), ...names.map((n) => new Option(n, n))); p.value = state.person; }
+  if (document.activeElement !== m) { m.replaceChildren(new Option('Все месяцы', ''), ...months.map((k) => new Option(MONF[+k.slice(5, 7) - 1] + ' ' + k.slice(0, 4), k))); m.value = state.month; }
+}
+
+function renderKpi(rows) {
+  const n = (s) => rows.filter((t) => t.status === s).length;
+  const total = rows.length, done = n(DONE);
+  const k = {total, done, inwork: n('В работе'), blocked: n('Заблокировано'), notstarted: n('Не начато'), overdue: rows.filter((t) => t.overdue).length, donePct: total ? Math.round(done / total * 100) : 0};
+  document.querySelectorAll('[data-k]').forEach((el) => { el.textContent = state.loaded ? String(k[el.dataset.k]) : '—'; });
+  const lede = $('#lede');
+  if (state.error) { lede.textContent = state.error; lede.className = 'lede err'; return; }
+  lede.className = 'lede';
+  lede.replaceChildren('Открыто ', Object.assign(document.createElement('b'), {textContent: total - done}), ' задач, из них просрочено ', Object.assign(document.createElement('b'), {textContent: k.overdue}), '. Выполнено ', Object.assign(document.createElement('b'), {textContent: k.donePct + '%'}), ' задач в выборке.');
+}
+
+function renderMonths() {
+  const el = $('#ch-months');
+  if (state.error && !state.loaded) return note(el, 'Нет данных из таблицы.', 'err');
+  const m = new Map();
+  filtered(false).forEach((t) => { const k = monthOf(t); if (!k) return; const r = m.get(k) || {month: k, done: 0, inwork: 0, blocked: 0, notstarted: 0, total: 0}; const key = {[DONE]: 'done', 'В работе': 'inwork', 'Заблокировано': 'blocked', 'Не начато': 'notstarted'}[t.status]; if (key) r[key]++; r.total++; m.set(k, r); });
+  const rows = [...m.values()].sort((a, b) => (a.month < b.month ? -1 : 1));
+  if (!rows.length) return note(el, state.loaded ? 'Нет задач для выбранных фильтров.' : 'Загрузка…');
+  el.replaceChildren();
+  const keys = [['done', 'Выполнено', css('--ok')], ['inwork', 'В работе', css('--work')], ['blocked', 'Заблокировано', css('--bad')], ['notstarted', 'Не начато', css('--idle')]];
+  const W = el.clientWidth || 600, H = 260, mg = {t: 18, r: 6, b: 24, l: 32};
+  const x = d3.scaleBand().domain(rows.map((r) => r.month)).range([mg.l, W - mg.r]).padding(0.25);
+  const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.total) || 1]).nice().range([H - mg.b, mg.t]);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Количество задач по месяцам и статусам');
+  const ticks = y.ticks(4);
+  svg.append('g').selectAll('line').data(ticks).join('line').attr('x1', mg.l).attr('x2', W - mg.r).attr('y1', y).attr('y2', y).style('stroke', css('--grid'));
+  svg.append('g').selectAll('text').data(ticks).join('text').attr('x', mg.l - 6).attr('y', (v) => y(v) + 4).attr('text-anchor', 'end').text(d3.format('d'));
+  const every = Math.max(1, Math.ceil(rows.length / Math.max(1, Math.floor((W - mg.l) / 46))));
+  svg.append('g').selectAll('text').data(rows.filter((r, i) => i % every === 0)).join('text').attr('x', (r) => x(r.month) + x.bandwidth() / 2).attr('y', H - 6).attr('text-anchor', 'middle').text((r) => monLabel(r.month));
+  d3.stack().keys(keys.map((k) => k[0]))(rows).forEach((s, i) => {
+    svg.append('g').selectAll('rect').data(s).join('rect').attr('class', 'b').attr('rx', 2).attr('x', (p) => x(p.data.month)).attr('width', x.bandwidth()).attr('y', (p) => y(p[1])).attr('height', (p) => Math.max(0, y(p[0]) - y(p[1]))).style('fill', keys[i][2]).style('opacity', (p) => (!state.month || p.data.month === state.month ? 1 : 0.35));
+  });
+  if (x.bandwidth() > 18) svg.append('g').selectAll('text').data(rows).join('text').attr('x', (r) => x(r.month) + x.bandwidth() / 2).attr('y', (r) => y(r.total) - 4).attr('text-anchor', 'middle').text((r) => r.total);
+  const tip = Object.assign(document.createElement('div'), {className: 'tip', hidden: true}); el.append(tip);
+  svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r.month)).attr('width', x.bandwidth()).attr('y', mg.t).attr('height', H - mg.b - mg.t).style('fill', 'transparent').style('cursor', 'pointer')
+    .on('pointermove', (ev, r) => { fillTip(tip, MONF[+r.month.slice(5, 7) - 1] + ' ' + r.month.slice(0, 4) + ': ' + r.total, keys.map((k) => k[1] + ': ' + r[k[0]])); placeTip(tip, el, ev); })
+    .on('pointerleave', () => { tip.hidden = true; })
+    .on('click', (ev, r) => { state.month = state.month === r.month ? '' : r.month; render(); });
+}
+
+function renderPeople(rows) {
+  const el = $('#ch-people');
+  if (state.error && !state.loaded) return note(el, 'Нет данных из таблицы.', 'err');
+  const m = new Map();
+  rows.forEach((t) => peopleOf(t).forEach((name) => { const r = m.get(name) || {person: name, done: 0, open: 0, total: 0}; r.total++; if (t.status === DONE) r.done++; else r.open++; m.set(name, r); }));
+  const data = [...m.values()].sort((a, b) => b.total - a.total);
+  if (!data.length) return note(el, state.loaded ? 'Нет задач для выбранных фильтров.' : 'Загрузка…');
+  el.replaceChildren();
+  const W = el.clientWidth || 500, rh = 26, H = data.length * rh + 6, lw = Math.min(190, Math.round(W * 0.4));
+  const maxChars = Math.max(6, Math.floor(lw / 6.6)), trunc = (s) => (s.length > maxChars ? s.slice(0, maxChars - 1) + '…' : s);
+  const x = d3.scaleLinear().domain([0, d3.max(data, (r) => r.total) || 1]).range([0, Math.max(20, W - lw - 36)]);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Выполненные и открытые задачи по исполнителям');
+  const tip = Object.assign(document.createElement('div'), {className: 'tip', hidden: true}); el.append(tip);
+  const g = svg.selectAll('g').data(data).join('g').attr('transform', (r, i) => `translate(0,${i * rh + 3})`).style('cursor', 'pointer').style('opacity', (r) => (!state.person || r.person === state.person ? 1 : 0.4));
+  g.append('text').attr('x', lw - 8).attr('y', 14).attr('text-anchor', 'end').text((r) => trunc(r.person));
+  g.append('rect').attr('class', 'b').attr('rx', 3).attr('x', lw).attr('y', 4).attr('height', rh - 10).attr('width', (r) => x(r.done)).style('fill', css('--ok'));
+  g.append('rect').attr('class', 'b').attr('rx', 3).attr('x', (r) => lw + x(r.done)).attr('y', 4).attr('height', rh - 10).attr('width', (r) => x(r.open)).style('fill', css('--work'));
+  g.append('text').attr('x', (r) => lw + x(r.total) + 6).attr('y', 14).text((r) => r.total);
+  g.append('rect').attr('width', W).attr('height', rh).style('fill', 'transparent')
+    .on('pointermove', (ev, r) => { fillTip(tip, r.person, ['Всего: ' + r.total, 'Выполнено: ' + r.done, 'Открыто: ' + r.open]); placeTip(tip, el, ev); })
+    .on('pointerleave', () => { tip.hidden = true; })
+    .on('click', (ev, r) => { state.person = state.person === r.person ? '' : r.person; render(); });
+}
+
+function renderTable(rows) {
+  const tb = $('#rows'); tb.replaceChildren();
+  const msg = (t, cls = 'msg') => { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 6; td.className = cls; td.textContent = t; tr.append(td); tb.append(tr); };
+  if (!state.loaded) return msg(state.error ? 'Нет данных из таблицы.' : 'Загрузка…', state.error ? 'err' : 'msg');
+  const open = rows.filter((t) => t.status !== DONE).sort((a, b) => (b.overdue - a.overdue) || (a.due || '9999').localeCompare(b.due || '9999'));
+  if (!open.length) return msg('Открытых задач нет.');
+  open.forEach((r) => {
+    const tr = document.createElement('tr');
+    const td = (text, cls) => { const c = document.createElement('td'); if (cls) c.className = cls; c.textContent = text; tr.append(c); return c; };
+    td(fmtDate(r.due) + (r.overdue ? ' · просрочено' : ''), 'date' + (r.overdue ? ' bad' : ''));
+    td(r.task, 'task'); td(r.people || '—'); td(r.unit || '—');
+    const s = td(''); const pill = Object.assign(document.createElement('span'), {className: 'pill' + (r.status === 'Заблокировано' ? ' bad' : ''), textContent: r.status}); s.append(pill);
+    td(r.priority || '—');
+    tb.append(tr);
+  });
+}
+
+function render() {
+  renderFilters();
+  const rows = filtered();
+  renderKpi(rows); renderMonths(); renderPeople(rows); renderTable(rows);
+}
+
+/* ---------- управление ---------- */
+const applyTheme = (t) => {
+  if (t === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', t);
+  document.querySelectorAll('[data-theme-set]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.themeSet === t)));
+};
+let theme = 'auto';
+try { theme = localStorage.getItem('oukoTheme') || 'auto'; } catch (e) {}
+applyTheme(theme);
+document.querySelectorAll('[data-theme-set]').forEach((b) => b.addEventListener('click', () => { theme = b.dataset.themeSet; try { localStorage.setItem('oukoTheme', theme); } catch (e) {} applyTheme(theme); render(); }));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (theme === 'auto') render(); });
+$('#f-person').addEventListener('change', (e) => { state.person = e.target.value; render(); });
+$('#f-month').addEventListener('change', (e) => { state.month = e.target.value; render(); });
+$('#reset').addEventListener('click', () => { state.person = ''; state.month = ''; render(); });
+$('#refresh').addEventListener('click', load);
+let rt; const ro = new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => { if (state.loaded) { renderMonths(); renderPeople(filtered()); } }, 120); });
+ro.observe(document.querySelector('.grid'));
+setInterval(() => { if (!document.hidden) load(); }, CONFIG.refreshSeconds * 1000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+render(); load();
+}
+</script>
+</body>
+</html>
